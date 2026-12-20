@@ -24,7 +24,7 @@
 
   <h2>What it does</h2>
   <ul>
-    <li>Visits at most 5 pages per site per crawl: the homepage, up to 2 candidate "write for us" or guidelines pages, the contact page and the about page, plus robots.txt.</li>
+    <li>Visits at most 5 pages per site per crawl: the homepage, up to 2 candidate "write for us" or guidelines pages, the contact page, the about page and the site's own RSS/Atom feed, plus robots.txt.</li>
     <li>One request at a time per site, with 2–3 seconds between requests. It honours <code>Retry-After</code>.</li>
     <li>Obeys robots.txt for <code>GBOBBot</code> and for <code>*</code>, on every redirect. It never logs in, solves CAPTCHAs, rotates user agents or uses proxies to get around blocks.</li>
     <li>Re-checks guidelines pages that are more than about two months old, so the list stays accurate.</li>
@@ -33,6 +33,7 @@
   <h2>What it keeps</h2>
   <ul>
     <li>Your site's title, meta description, language, and the addresses of your guidelines and contact pages.</li>
+    <li>If your feed shows no new post for a year: the date of the newest post. Nothing else from the feed is kept.</li>
     <li>Role email addresses you publish (editor@, submissions@ …) on your own domain. Personal addresses are discarded immediately and never stored.</li>
     <li>Cleaned page text with every email address and phone number blanked out, used only to classify the site. No raw HTML.</li>
   </ul>
