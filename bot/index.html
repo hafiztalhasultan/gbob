@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBOBBot, our crawler</title>
+<meta name="description" content="What GBOBBot is, what it collects, and how to block it or ask for removal.">
+<style>
+  :root { --bg:#ffffff; --fg:#1a1a1a; --muted:#555; --code:#f3f3f3; --link:#0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#eaeaea; --muted:#aaa; --code:#222; --link:#8ab4f8; } }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; margin:0; }
+  main { max-width:720px; margin:0 auto; padding:40px 16px; }
+  h1 { font-size:1.8rem; margin:0 0 1rem; } h2 { font-size:1.2rem; margin-top:2rem; }
+  pre, code { background:var(--code); border-radius:6px; font:14px/1.5 ui-monospace,Menlo,monospace; }
+  pre { padding:12px; overflow-x:auto; } code { padding:1px 4px; }
+  a { color:var(--link); } .muted { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GBOBBot, our crawler</h1>
+  <p>If you saw this user agent in your logs, it was GBOB checking whether your site invites guest contributions:</p>
+  <pre>GBOBBot/0.1 (+https://hafiztalhasultan.github.io/gbob/bot/)</pre>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Visits at most 5 pages per site per crawl: the homepage, up to 2 candidate "write for us" or guidelines pages, the contact page and the about page, plus robots.txt.</li>
+    <li>One request at a time per site, with 2–3 seconds between requests. It honours <code>Retry-After</code>.</li>
+    <li>Obeys robots.txt for <code>GBOBBot</code> and for <code>*</code>, on every redirect. It never logs in, solves CAPTCHAs, rotates user agents or uses proxies to get around blocks.</li>
+    <li>Re-checks guidelines pages that are more than about two months old, so the list stays accurate.</li>
+  </ul>
+
+  <h2>What it keeps</h2>
+  <ul>
+    <li>Your site's title, meta description, language, and the addresses of your guidelines and contact pages.</li>
+    <li>Role email addresses you publish (editor@, submissions@ …) on your own domain. Personal addresses are discarded immediately and never stored.</li>
+    <li>Cleaned page text with every email address and phone number blanked out, used only to classify the site. No raw HTML.</li>
+  </ul>
+
+  <h2>How to opt out</h2>
+  <p>Block the crawler in robots.txt:</p>
+  <pre>User-agent: GBOBBot
+Disallow: /</pre>
+  <p>To also remove what we already hold, email <a href="mailto:info@salaarconsulting.com">info@salaarconsulting.com</a> with your domain. Removed sites go on a suppression list and are never collected or listed again. We handle requests within 30 days.</p>
+
+  <p class="muted">GBOB builds a research list of publishers that accept guest contributions. It does not sell links.</p>
+</main>
+</body>
+</html>
